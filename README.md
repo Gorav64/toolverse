@@ -148,6 +148,16 @@ Then rebuild. The build prints a reminder while `site.url` is still the placehol
 
 ## 6. Deployment
 
+### Automatic deployment from GitHub (active)
+
+Source: <https://github.com/Gorav64/toolverse>. The site deploys to the existing Cloudflare Pages project `toolverse` (https://toolverse-ddl.pages.dev) through GitHub Actions:
+
+- `.github/workflows/deploy.yml` runs on every push to `main` (and can be triggered manually).
+- It builds with `node scripts/build.mjs` and uploads `dist/` with Wrangler, keeping the current URL so canonicals, Search Console and AdSense verification stay valid.
+- After deploying, it submits the sitemap to IndexNow.
+
+One-time setup: create a Cloudflare API token with **Account → Cloudflare Pages → Edit** permission, then add it to the repository as the Actions secret `CLOUDFLARE_API_TOKEN` (Settings → Secrets and variables → Actions). The account ID is stored in the workflow and is not a secret.
+
 ### Live deployment (Qoder Sites)
 
 The site is published publicly at <https://toolverse-x2k6hrmmloj.qoder.website>.
@@ -167,7 +177,9 @@ Host-specific limitations:
 - The platform does not allow a custom `404.html` or `_headers`; unknown paths use the platform 404 and asset responses are not controlled by this project.
 - Access is set to public. The site is a static utility with no accounts or private data.
 
-### Cloudflare Pages (Git integration)
+### Cloudflare Pages (Git integration, new project only)
+
+A Pages project created by direct upload cannot be switched to Git integration; connecting a repository creates a **new** project and a new `.pages.dev` URL.
 
 1. Push the project to a Git repository (GitHub/GitLab).
 2. In Cloudflare Dashboard → **Workers & Pages → Create → Pages → Connect to Git**.
