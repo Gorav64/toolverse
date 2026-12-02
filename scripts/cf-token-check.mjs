@@ -26,4 +26,9 @@ async function check(label, url) {
 }
 
 await check('token verify', 'https://api.cloudflare.com/client/v4/user/tokens/verify');
+
+const accounts = await check('accounts list', 'https://api.cloudflare.com/client/v4/accounts?per_page=50');
+const list = Array.isArray(accounts?.result) ? accounts.result : [];
+console.log(`[cf-check] accounts visible: ${list.length}, target account visible: ${list.some((a) => a.id === accountId)}`);
+
 await check('pages projects list', `https://api.cloudflare.com/client/v4/accounts/${accountId}/pages/projects?per_page=1`);
