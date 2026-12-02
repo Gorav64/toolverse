@@ -1,0 +1,39 @@
+<div class="workspace-body">
+  <div class="dropzone" role="button" tabindex="0" data-dropzone>
+    <span class="dropzone-icon"><svg class="icon" aria-hidden="true"><use href="#i-pdf-merge"></use></svg></span>
+    <span class="dropzone-title">Drop PDF files here</span>
+    <span class="dropzone-sub">or <strong>choose files</strong> from your device</span>
+    <span class="dropzone-hint">PDF only · add as many files as you need · nothing is uploaded</span>
+    <input type="file" accept="application/pdf,.pdf" multiple data-file-input aria-label="Choose PDF files to merge">
+  </div>
+
+  <p class="hint" data-loading hidden>Reading PDF files…</p>
+
+  <div class="file-list-head" data-list-head hidden>
+    <span data-count>0 files</span>
+    <button type="button" class="btn btn-ghost btn-sm" data-clear>Clear all</button>
+  </div>
+  <div class="file-list" data-file-list aria-live="polite"></div>
+
+  <div class="notice notice-error" data-error hidden>
+    <svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>
+    <span data-error-text></span>
+  </div>
+
+  <div class="panel" data-controls hidden>
+    <div class="field-row">
+      <div class="field">
+        <label for="merge-name">Output file name</label>
+        <input class="input" id="merge-name" data-name value="toolverse-merged" maxlength="60" autocomplete="off">
+        <p class="hint">.pdf is added automatically.</p>
+      </div>
+      <div class="field">
+        <span class="field-label">Ready when you are</span>
+        <button type="button" class="btn btn-primary btn-lg" data-merge>Merge PDFs</button>
+      </div>
+    </div>
+    <p class="hint" data-status aria-live="polite" style="margin-top:10px"></p>
+  </div>
+
+  <div data-result hidden></div>
+</div>

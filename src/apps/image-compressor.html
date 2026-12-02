@@ -1,0 +1,62 @@
+<div class="workspace-body">
+  <div class="dropzone" role="button" tabindex="0" data-dropzone>
+    <span class="dropzone-icon"><svg class="icon" aria-hidden="true"><use href="#i-image-compress"></use></svg></span>
+    <span class="dropzone-title">Drop images here</span>
+    <span class="dropzone-sub">or <strong>choose images</strong> from your device</span>
+    <span class="dropzone-hint">JPG, PNG, WebP, GIF and BMP · everything stays in your browser</span>
+    <input type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp,.jpg,.jpeg,.png,.webp,.gif,.bmp" multiple data-file-input aria-label="Choose images to compress">
+  </div>
+
+  <p class="hint" data-loading hidden>Reading images…</p>
+
+  <div class="file-list-head" data-list-head hidden>
+    <span data-count>0 images</span>
+    <button type="button" class="btn btn-ghost btn-sm" data-clear>Clear all</button>
+  </div>
+  <div class="file-list" data-file-list aria-live="polite"></div>
+
+  <div class="notice notice-error" data-error hidden>
+    <svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>
+    <span data-error-text></span>
+  </div>
+
+  <div class="panel" data-controls hidden>
+    <div class="field-row field-row-3">
+      <div class="field">
+        <label for="compress-quality">Quality</label>
+        <div class="range-row">
+          <input type="range" id="compress-quality" data-quality min="10" max="100" step="5" value="75">
+          <output data-quality-value for="compress-quality">75%</output>
+        </div>
+        <p class="hint">Lower quality gives smaller files. PNG ignores this setting.</p>
+      </div>
+      <div class="field">
+        <span class="field-label">Maximum width</span>
+        <select class="select" data-max-width aria-label="Maximum width">
+          <option value="0" selected>Keep original size</option>
+          <option value="1920">1920 px</option>
+          <option value="1600">1600 px</option>
+          <option value="1200">1200 px</option>
+          <option value="800">800 px</option>
+        </select>
+      </div>
+      <div class="field">
+        <span class="field-label">Output format</span>
+        <select class="select" data-format aria-label="Output format">
+          <option value="keep" selected>Same as original</option>
+          <option value="image/jpeg">JPG</option>
+          <option value="image/webp">WebP</option>
+          <option value="image/png">PNG</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="result-actions" style="margin-top:4px">
+      <button type="button" class="btn btn-primary" data-compress>Compress images</button>
+    </div>
+    <div class="progress" style="margin-top:12px" data-progress hidden><div class="progress-bar" data-progress-bar></div></div>
+    <p class="hint" data-status aria-live="polite" style="margin-top:10px"></p>
+  </div>
+
+  <div data-result hidden></div>
+</div>

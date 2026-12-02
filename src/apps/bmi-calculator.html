@@ -1,0 +1,61 @@
+<div class="calc-grid">
+  <div class="calc-panel">
+    <div class="field">
+      <span class="field-label">Units</span>
+      <div class="segmented" data-unit-group role="group" aria-label="Units">
+        <button type="button" data-unit="metric" class="is-active" aria-pressed="true">Metric (cm / kg)</button>
+        <button type="button" data-unit="imperial" aria-pressed="false">Imperial (ft / lb)</button>
+      </div>
+    </div>
+
+    <div data-metric>
+      <div class="field-row">
+        <div class="field">
+          <label for="bmi-height">Height (cm)</label>
+          <input class="input" id="bmi-height" type="number" inputmode="decimal" min="50" max="280" step="0.1" value="170" data-height-cm>
+        </div>
+        <div class="field">
+          <label for="bmi-weight">Weight (kg)</label>
+          <input class="input" id="bmi-weight" type="number" inputmode="decimal" min="10" max="400" step="0.1" value="68" data-weight-kg>
+        </div>
+      </div>
+    </div>
+
+    <div data-imperial hidden>
+      <div class="field-row field-row-3">
+        <div class="field">
+          <label for="bmi-feet">Height (ft)</label>
+          <input class="input" id="bmi-feet" type="number" inputmode="numeric" min="1" max="8" step="1" value="5" data-height-ft>
+        </div>
+        <div class="field">
+          <label for="bmi-inches">Height (in)</label>
+          <input class="input" id="bmi-inches" type="number" inputmode="numeric" min="0" max="11.9" step="0.1" value="7" data-height-in>
+        </div>
+        <div class="field">
+          <label for="bmi-pounds">Weight (lb)</label>
+          <input class="input" id="bmi-pounds" type="number" inputmode="decimal" min="20" max="900" step="0.1" value="150" data-weight-lb>
+        </div>
+      </div>
+    </div>
+
+    <div class="result-actions" style="margin-top:14px">
+      <button type="button" class="btn btn-primary" data-calc>Calculate BMI</button>
+      <button type="button" class="btn btn-ghost" data-reset>Reset</button>
+    </div>
+    <p class="hint" style="margin-top:10px">BMI is a quick screening measure based only on height and weight. It does not measure body fat, muscle or health directly.</p>
+  </div>
+
+  <div class="calc-result">
+    <span class="stat-label">Your BMI</span>
+    <div class="calc-result-value" data-bmi>—</div>
+    <p class="calc-result-caption" data-category>Enter your height and weight to see your BMI and its general category.</p>
+    <div class="bmi-scale" aria-hidden="true"><span class="u"></span><span class="n"></span><span class="o"></span><span class="ob"></span></div>
+    <div class="bmi-marker" aria-hidden="true"><i data-marker style="left:0%"></i></div>
+    <div class="bmi-labels"><span>&lt; 18.5</span><span>18.5–24.9</span><span>25–29.9</span><span>30+</span></div>
+    <div class="calc-substats">
+      <div><span class="stat-label">Healthy weight range</span><span class="stat-value" style="font-size:17px" data-range>—</span></div>
+      <div><span class="stat-label">Category</span><span class="stat-value" style="font-size:17px" data-category-short>—</span></div>
+    </div>
+  </div>
+</div>
+<p class="hint" style="margin:16px 0 0">Categories follow the World Health Organization’s adult BMI bands: under 18.5, 18.5–24.9, 25–29.9 and 30 or above. Children, pregnant people and very muscular athletes need different assessments — talk to a healthcare professional if you have concerns.</p>

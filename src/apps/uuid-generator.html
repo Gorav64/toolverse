@@ -1,0 +1,32 @@
+<div class="workspace-body">
+  <div class="field-row field-row-3">
+    <div class="field">
+      <label for="uuid-count">How many</label>
+      <input class="input" type="number" id="uuid-count" data-count min="1" max="100" value="5" inputmode="numeric">
+    </div>
+    <div class="field">
+      <span class="field-label">Format</span>
+      <div class="field-row" style="gap:8px">
+        <label class="check"><input type="checkbox" data-upper><span>Uppercase</span></label>
+        <label class="check"><input type="checkbox" data-no-hyphens><span>Remove hyphens</span></label>
+        <label class="check"><input type="checkbox" data-braces><span>Add braces</span></label>
+      </div>
+    </div>
+    <div class="field">
+      <span class="field-label">Version</span>
+      <p class="hint" style="margin:0">UUID v4 — 122 random bits from the browser crypto generator.</p>
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="uuid-output">Generated identifiers</label>
+    <textarea class="textarea" id="uuid-output" data-output rows="10" readonly spellcheck="false" style="font-family:var(--mono);font-size:14px"></textarea>
+  </div>
+
+  <div class="result-actions">
+    <button type="button" class="btn btn-primary" data-generate><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>Generate</button>
+    <button type="button" class="btn btn-secondary" data-copy><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>Copy all</button>
+    <button type="button" class="btn btn-ghost" data-download><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>Download .txt</button>
+  </div>
+  <p class="hint" style="margin:0">Randomness comes from crypto.randomUUID or crypto.getRandomValues — never Math.random. Values are not saved anywhere.</p>
+</div>

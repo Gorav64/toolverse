@@ -1,0 +1,38 @@
+<div class="workspace-body">
+  <div class="field-row">
+    <div class="field">
+      <label for="diff-a">Original text</label>
+      <textarea class="textarea" id="diff-a" data-a rows="9" placeholder="Paste the original version…" spellcheck="false"></textarea>
+    </div>
+    <div class="field">
+      <label for="diff-b">Changed text</label>
+      <textarea class="textarea" id="diff-b" data-b rows="9" placeholder="Paste the revised version…" spellcheck="false"></textarea>
+    </div>
+  </div>
+
+  <div class="field-row">
+    <div class="field">
+      <span class="field-label">Options</span>
+      <label class="check"><input type="checkbox" data-ignore-space><span>Ignore leading and repeated spaces</span></label>
+    </div>
+    <div class="field">
+      <span class="field-label">Summary</span>
+      <div class="result-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+        <div class="stat"><span class="stat-label">Added</span><span class="stat-value" data-added style="font-size:18px">0</span></div>
+        <div class="stat"><span class="stat-label">Removed</span><span class="stat-value" data-removed style="font-size:18px">0</span></div>
+        <div class="stat"><span class="stat-label">Unchanged</span><span class="stat-value" data-same style="font-size:18px">0</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="field">
+    <span class="field-label">Difference</span>
+    <div data-diff style="max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel-solid);padding:12px;font-family:var(--mono);font-size:13px;line-height:1.55"></div>
+  </div>
+
+  <div class="result-actions">
+    <button type="button" class="btn btn-secondary" data-copy><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>Copy diff</button>
+    <button type="button" class="btn btn-ghost" data-clear>Clear both</button>
+  </div>
+  <p class="hint" style="margin:0">Comparison is line-based. A small edit inside a long line shows the whole line as changed. Very large texts may take a moment.</p>
+</div>

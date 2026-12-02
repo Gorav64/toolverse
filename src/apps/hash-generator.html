@@ -1,0 +1,40 @@
+<div class="workspace-body">
+  <div class="field">
+    <label for="hash-input">Text to hash</label>
+    <textarea class="textarea" id="hash-input" data-input rows="6" placeholder="Paste text, or choose a file below…" spellcheck="false"></textarea>
+  </div>
+
+  <div class="field">
+    <label for="hash-file">Or hash a file</label>
+    <input class="input" type="file" id="hash-file" data-file>
+    <p class="hint" data-file-note>No file selected — hashing the text above. Files are read locally and never uploaded.</p>
+  </div>
+
+  <div class="field">
+    <span class="field-label">Digests</span>
+    <div style="display:grid;gap:8px">
+      <div style="display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px">
+        <span class="hint" style="min-width:74px;margin:0;font-weight:600">SHA-1</span>
+        <code data-out="sha-1" style="flex:1;overflow-wrap:anywhere;font-size:13px;color:var(--text)">—</code>
+        <button type="button" class="btn btn-ghost" data-copy-hash="sha-1" aria-label="Copy SHA-1">Copy</button>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px">
+        <span class="hint" style="min-width:74px;margin:0;font-weight:600">SHA-256</span>
+        <code data-out="sha-256" style="flex:1;overflow-wrap:anywhere;font-size:13px;color:var(--text)">—</code>
+        <button type="button" class="btn btn-ghost" data-copy-hash="sha-256" aria-label="Copy SHA-256">Copy</button>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px">
+        <span class="hint" style="min-width:74px;margin:0;font-weight:600">SHA-384</span>
+        <code data-out="sha-384" style="flex:1;overflow-wrap:anywhere;font-size:13px;color:var(--text)">—</code>
+        <button type="button" class="btn btn-ghost" data-copy-hash="sha-384" aria-label="Copy SHA-384">Copy</button>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px">
+        <span class="hint" style="min-width:74px;margin:0;font-weight:600">SHA-512</span>
+        <code data-out="sha-512" style="flex:1;overflow-wrap:anywhere;font-size:13px;color:var(--text)">—</code>
+        <button type="button" class="btn btn-ghost" data-copy-hash="sha-512" aria-label="Copy SHA-512">Copy</button>
+      </div>
+    </div>
+  </div>
+
+  <p class="hint" style="margin:0">Computed with the Web Crypto API. SHA-1 is included for compatibility and checksum checks only — it is not suitable for security decisions. For passwords, use bcrypt, scrypt or Argon2.</p>
+</div>

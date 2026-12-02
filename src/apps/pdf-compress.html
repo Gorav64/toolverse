@@ -1,0 +1,55 @@
+<div class="workspace-body">
+  <div class="dropzone" role="button" tabindex="0" data-dropzone>
+    <span class="dropzone-icon"><svg class="icon" aria-hidden="true"><use href="#i-pdf-compress"></use></svg></span>
+    <span class="dropzone-title">Drop a PDF here</span>
+    <span class="dropzone-sub">or <strong>choose a file</strong> from your device</span>
+    <span class="dropzone-hint">Best for scanned documents and image-heavy PDFs · processed locally</span>
+    <input type="file" accept="application/pdf,.pdf" data-file-input aria-label="Choose a PDF file to compress">
+  </div>
+
+  <div class="notice notice-info">
+    <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+    <span><strong>How browser compression works.</strong> Each page is re-rendered as an image and rebuilt into a new PDF. That can shrink scans dramatically, but text becomes part of the image — it is no longer selectable or searchable, and links or form fields are removed. Text-heavy PDFs may get <em>larger</em>. Always check the result before replacing the original.</span>
+  </div>
+
+  <div class="file-list" data-file-list aria-live="polite"></div>
+
+  <div class="notice notice-error" data-error hidden>
+    <svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>
+    <span data-error-text></span>
+  </div>
+
+  <div class="panel" data-controls hidden>
+    <div class="field-row">
+      <div class="field">
+        <span class="field-label">Image resolution</span>
+        <div class="segmented" data-dpi-group role="group" aria-label="Image resolution">
+          <button type="button" data-dpi="110">Smallest · 110 DPI</button>
+          <button type="button" data-dpi="150" class="is-active" aria-pressed="true">Balanced · 150 DPI</button>
+          <button type="button" data-dpi="200">Sharper · 200 DPI</button>
+        </div>
+        <p class="hint">Lower resolution makes smaller files. 150 DPI is a good screen-reading balance.</p>
+      </div>
+      <div class="field">
+        <label for="compress-quality">JPEG quality</label>
+        <div class="range-row">
+          <input type="range" id="compress-quality" data-quality min="30" max="90" step="5" value="65">
+          <output data-quality-value for="compress-quality">65%</output>
+        </div>
+        <label class="check" for="compress-gray">
+          <input type="checkbox" id="compress-gray" data-gray>
+          <span>Convert pages to grayscale (smaller still)</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="result-actions" style="margin-top:4px">
+      <button type="button" class="btn btn-primary" data-compress>Compress PDF</button>
+      <button type="button" class="btn btn-ghost" data-clear>Remove file</button>
+    </div>
+    <div class="progress" style="margin-top:12px" data-progress hidden><div class="progress-bar" data-progress-bar></div></div>
+    <p class="hint" data-status aria-live="polite" style="margin-top:10px"></p>
+  </div>
+
+  <div data-result hidden></div>
+</div>

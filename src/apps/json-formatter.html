@@ -1,0 +1,50 @@
+<div class="workspace-body">
+  <div class="field-row">
+    <div class="field">
+      <label for="json-input">JSON input</label>
+      <textarea class="textarea" id="json-input" data-input rows="14" placeholder='Paste JSON, for example {"name":"ToolVerse","tools":26}' spellcheck="false"></textarea>
+    </div>
+    <div class="field">
+      <label for="json-output">Output</label>
+      <textarea class="textarea" id="json-output" data-output rows="14" placeholder="Formatted or minified JSON appears here…" readonly spellcheck="false"></textarea>
+    </div>
+  </div>
+
+  <div class="field-row field-row-3">
+    <div class="field">
+      <label for="json-indent">Indentation</label>
+      <select class="select" id="json-indent" data-indent>
+        <option value="2" selected>2 spaces</option>
+        <option value="4">4 spaces</option>
+        <option value="tab">Tab</option>
+      </select>
+    </div>
+    <div class="field">
+      <span class="field-label">Output size</span>
+      <p class="hint" data-size style="margin:0">—</p>
+    </div>
+    <div class="field">
+      <span class="field-label">Actions</span>
+      <div class="result-actions" style="margin:0">
+        <button type="button" class="btn btn-primary" data-format>Format</button>
+        <button type="button" class="btn btn-secondary" data-minify>Minify</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="notice notice-success is-compact" data-valid hidden>
+    <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
+    <span data-valid-text></span>
+  </div>
+  <div class="notice notice-error" data-error hidden>
+    <svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>
+    <span data-error-text></span>
+  </div>
+
+  <div class="result-actions" style="margin-top:12px">
+    <button type="button" class="btn btn-secondary" data-copy><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>Copy output</button>
+    <button type="button" class="btn btn-ghost" data-download><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>Download .json</button>
+    <button type="button" class="btn btn-ghost" data-clear>Clear</button>
+  </div>
+  <p class="hint" style="margin:0">Validation runs as you type. Formatting changes whitespace only — comments, trailing commas and single quotes are rejected because strict JSON does not allow them.</p>
+</div>

@@ -1,0 +1,30 @@
+<div class="calc-grid">
+  <div class="calc-panel">
+    <div class="field">
+      <label for="age-dob">Date of birth</label>
+      <input class="input" id="age-dob" type="date" data-dob>
+    </div>
+    <div class="field">
+      <label for="age-at">Calculate age on</label>
+      <input class="input" id="age-at" type="date" data-at>
+      <p class="hint">Defaults to today. Pick a future or past date to see your age at that moment.</p>
+    </div>
+    <div class="result-actions" style="margin-top:14px">
+      <button type="button" class="btn btn-primary" data-calc>Calculate age</button>
+      <button type="button" class="btn btn-ghost" data-reset>Reset</button>
+    </div>
+  </div>
+
+  <div class="calc-result">
+    <span class="stat-label">Age</span>
+    <div class="calc-result-value" data-age style="font-size:clamp(1.45rem,3.4vw,2.1rem)">—</div>
+    <p class="calc-result-caption" data-caption>Enter a date of birth to see the exact age in years, months and days.</p>
+    <div class="calc-substats">
+      <div><span class="stat-label">Total days</span><span class="stat-value" style="font-size:19px" data-total-days>—</span></div>
+      <div><span class="stat-label">Total weeks</span><span class="stat-value" style="font-size:19px" data-total-weeks>—</span></div>
+      <div><span class="stat-label">Total months</span><span class="stat-value" style="font-size:19px" data-total-months>—</span></div>
+      <div><span class="stat-label">Next birthday</span><span class="stat-value" style="font-size:19px" data-next-birthday>—</span></div>
+    </div>
+  </div>
+</div>
+<p class="hint" style="margin:16px 0 0">Ages are calendar-based, not averages: if you were born on 31 January, one month later is 28 or 29 February, matching how people normally describe age. Leap-day birthdays roll to 1 March in non-leap years.</p>

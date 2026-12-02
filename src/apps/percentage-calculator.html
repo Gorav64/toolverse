@@ -1,0 +1,35 @@
+<div class="calc-grid">
+  <div class="calc-panel">
+    <div class="field">
+      <span class="field-label">What do you want to work out?</span>
+      <div class="segmented" data-mode-group role="group" aria-label="Percentage calculation type">
+        <button type="button" data-mode="percentOf" class="is-active" aria-pressed="true">X% of Y</button>
+        <button type="button" data-mode="isPercent" aria-pressed="false">X is what % of Y</button>
+        <button type="button" data-mode="change" aria-pressed="false">% change</button>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="pct-a" data-label-a>Percentage (%)</label>
+        <input class="input" id="pct-a" type="number" inputmode="decimal" step="any" value="25" data-a>
+      </div>
+      <div class="field">
+        <label for="pct-b" data-label-b>Of value</label>
+        <input class="input" id="pct-b" type="number" inputmode="decimal" step="any" value="200" data-b>
+      </div>
+    </div>
+    <p class="hint" data-hint>Find a percentage of a number. Change the values and the answer updates instantly.</p>
+    <div class="result-actions" style="margin-top:14px">
+      <button type="button" class="btn btn-primary" data-calc>Calculate</button>
+      <button type="button" class="btn btn-ghost" data-reset>Reset</button>
+    </div>
+  </div>
+
+  <div class="calc-result">
+    <span class="stat-label" data-result-label>Result</span>
+    <div class="calc-result-value" data-result>50</div>
+    <p class="calc-result-caption" data-caption>25% of 200 is 50.</p>
+    <div class="formula" data-formula></div>
+  </div>
+</div>
+<p class="hint" style="margin:16px 0 0">Percentages are just fractions of 100. “25% of 200” means 25 ÷ 100 × 200. A percentage change compares the difference to the original value, so a move from 50 to 75 is a 50% increase, not 25%.</p>

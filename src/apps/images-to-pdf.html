@@ -1,0 +1,66 @@
+<div class="workspace-body">
+  <div class="dropzone" role="button" tabindex="0" data-dropzone>
+    <span class="dropzone-icon"><svg class="icon" aria-hidden="true"><use href="#i-image-to-pdf"></use></svg></span>
+    <span class="dropzone-title">Drop images here</span>
+    <span class="dropzone-sub">or <strong>choose images</strong> from your device</span>
+    <span class="dropzone-hint">JPG, PNG and WebP · drag the list to set page order</span>
+    <input type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple data-file-input aria-label="Choose images to turn into a PDF">
+  </div>
+
+  <p class="hint" data-loading hidden>Reading images…</p>
+
+  <div class="file-list-head" data-list-head hidden>
+    <span data-count>0 images</span>
+    <button type="button" class="btn btn-ghost btn-sm" data-clear>Clear all</button>
+  </div>
+  <div class="file-list" data-file-list aria-live="polite"></div>
+
+  <div class="notice notice-error" data-error hidden>
+    <svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>
+    <span data-error-text></span>
+  </div>
+
+  <div class="panel" data-controls hidden>
+    <div class="field-row field-row-3">
+      <div class="field">
+        <span class="field-label">Page size</span>
+        <select class="select" data-size aria-label="Page size">
+          <option value="fit">Fit to each image</option>
+          <option value="a4" selected>A4</option>
+          <option value="letter">US Letter</option>
+        </select>
+      </div>
+      <div class="field">
+        <span class="field-label">Orientation</span>
+        <select class="select" data-orientation aria-label="Orientation">
+          <option value="auto" selected>Auto per image</option>
+          <option value="portrait">Portrait</option>
+          <option value="landscape">Landscape</option>
+        </select>
+      </div>
+      <div class="field">
+        <span class="field-label">Margin</span>
+        <select class="select" data-margin aria-label="Margin">
+          <option value="0" selected>None</option>
+          <option value="18">Small (18 pt)</option>
+          <option value="36">Medium (36 pt)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="images-pdf-name">Output file name</label>
+        <input class="input" id="images-pdf-name" data-name value="toolverse-images" maxlength="60" autocomplete="off">
+        <p class="hint">.pdf is added automatically.</p>
+      </div>
+      <div class="field">
+        <span class="field-label">Ready when you are</span>
+        <button type="button" class="btn btn-primary btn-lg" data-build>Create PDF</button>
+      </div>
+    </div>
+    <p class="hint" data-status aria-live="polite" style="margin-top:10px"></p>
+  </div>
+
+  <div data-result hidden></div>
+</div>

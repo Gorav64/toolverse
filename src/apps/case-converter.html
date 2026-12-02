@@ -1,0 +1,32 @@
+<div class="workspace-body">
+  <div class="field">
+    <span class="field-label">Choose a case</span>
+    <div class="segmented" data-mode-group role="group" aria-label="Case style">
+      <button type="button" data-mode="upper" class="is-active" aria-pressed="true">UPPERCASE</button>
+      <button type="button" data-mode="lower" aria-pressed="false">lowercase</button>
+      <button type="button" data-mode="title" aria-pressed="false">Title Case</button>
+      <button type="button" data-mode="sentence" aria-pressed="false">Sentence case</button>
+      <button type="button" data-mode="camel" aria-pressed="false">camelCase</button>
+      <button type="button" data-mode="snake" aria-pressed="false">snake_case</button>
+      <button type="button" data-mode="kebab" aria-pressed="false">kebab-case</button>
+    </div>
+  </div>
+
+  <div class="field-row">
+    <div class="field">
+      <label for="case-input">Your text</label>
+      <textarea class="textarea" id="case-input" data-input rows="8" placeholder="Paste the text you want to convert…" spellcheck="false"></textarea>
+    </div>
+    <div class="field">
+      <label for="case-output">Converted text</label>
+      <textarea class="textarea" id="case-output" data-output rows="8" placeholder="The result appears here…" readonly></textarea>
+    </div>
+  </div>
+
+  <div class="result-actions">
+    <button type="button" class="btn btn-secondary" data-copy><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>Copy result</button>
+    <button type="button" class="btn btn-ghost" data-download><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>Download .txt</button>
+    <button type="button" class="btn btn-ghost" data-clear>Clear</button>
+  </div>
+  <p class="hint" style="margin:0">Conversions run as you type. “camelCase”, “snake_case” and “kebab-case” split words on spaces and punctuation, which is handy for variable names and URLs.</p>
+</div>

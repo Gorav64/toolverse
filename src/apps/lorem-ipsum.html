@@ -1,0 +1,35 @@
+<div class="workspace-body">
+  <div class="field-row field-row-3">
+    <div class="field">
+      <label for="lorem-paragraphs">Paragraphs</label>
+      <input class="input" id="lorem-paragraphs" type="number" inputmode="numeric" min="1" max="20" step="1" value="3" data-paragraphs>
+    </div>
+    <div class="field">
+      <label for="lorem-sentences">Sentences per paragraph</label>
+      <input class="input" id="lorem-sentences" type="number" inputmode="numeric" min="1" max="12" step="1" value="5" data-sentences>
+    </div>
+    <div class="field">
+      <span class="field-label">Options</span>
+      <label class="check" for="lorem-classic">
+        <input type="checkbox" id="lorem-classic" data-classic checked>
+        <span>Start with “Lorem ipsum dolor sit amet…”</span>
+      </label>
+      <label class="check" for="lorem-html">
+        <input type="checkbox" id="lorem-html" data-html>
+        <span>Wrap paragraphs in &lt;p&gt; tags</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="lorem-output">Generated placeholder text</label>
+    <textarea class="textarea" id="lorem-output" data-output rows="12" readonly></textarea>
+  </div>
+
+  <div class="result-actions" style="margin-top:0">
+    <button type="button" class="btn btn-primary" data-generate><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>Generate again</button>
+    <button type="button" class="btn btn-secondary" data-copy><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>Copy text</button>
+    <button type="button" class="btn btn-ghost" data-download><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>Download .txt</button>
+  </div>
+  <p class="hint" style="margin:0" data-stats></p>
+</div>

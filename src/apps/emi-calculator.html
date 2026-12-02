@@ -1,0 +1,59 @@
+<div class="calc-grid">
+  <div class="calc-panel">
+    <div class="field">
+      <label for="emi-currency">Currency</label>
+      <select class="select" id="emi-currency" data-currency>
+        <option value="INR" selected>Indian rupee (₹)</option>
+        <option value="USD">US dollar ($)</option>
+        <option value="EUR">Euro (€)</option>
+        <option value="GBP">British pound (£)</option>
+      </select>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="emi-principal">Loan principal</label>
+        <input class="input" id="emi-principal" type="number" inputmode="decimal" min="0" step="1" value="500000" data-principal>
+      </div>
+      <div class="field">
+        <label for="emi-rate">Annual interest rate (%)</label>
+        <input class="input" id="emi-rate" type="number" inputmode="decimal" min="0" max="100" step="0.05" value="8.5" data-rate>
+      </div>
+    </div>
+    <div class="field">
+      <label for="emi-tenure">Loan tenure</label>
+      <div class="input-group">
+        <input class="input" id="emi-tenure" type="number" inputmode="numeric" min="1" step="1" value="5" data-tenure>
+        <div class="segmented" data-tenure-group role="group" aria-label="Tenure unit" style="padding:4px">
+          <button type="button" data-unit="years" class="is-active" aria-pressed="true">Years</button>
+          <button type="button" data-unit="months" aria-pressed="false">Months</button>
+        </div>
+      </div>
+    </div>
+    <div class="result-actions" style="margin-top:14px">
+      <button type="button" class="btn btn-primary" data-calc>Calculate EMI</button>
+      <button type="button" class="btn btn-ghost" data-reset>Reset</button>
+    </div>
+    <p class="hint" style="margin-top:10px">Uses the standard reducing-balance EMI formula. Processing fees, insurance or floating-rate changes are not included.</p>
+  </div>
+
+  <div class="calc-result">
+    <span class="stat-label">Monthly EMI</span>
+    <div class="calc-result-value" data-emi>—</div>
+    <p class="calc-result-caption" data-caption>Enter your loan details to see the monthly instalment, total interest and total payment.</p>
+    <div class="calc-substats">
+      <div><span class="stat-label">Total interest</span><span class="stat-value" style="font-size:18px" data-interest>—</span></div>
+      <div><span class="stat-label">Total payment</span><span class="stat-value" style="font-size:18px" data-total>—</span></div>
+      <div><span class="stat-label">Principal</span><span class="stat-value" style="font-size:18px" data-principal-out>—</span></div>
+      <div><span class="stat-label">Number of payments</span><span class="stat-value" style="font-size:18px" data-payments>—</span></div>
+    </div>
+    <div class="split-bar" aria-hidden="true">
+      <span class="principal" data-principal-bar style="width:0%"></span>
+      <span class="interest" data-interest-bar style="width:0%"></span>
+    </div>
+    <div class="legend">
+      <span><i style="width:8px;height:8px;border-radius:2px;background:#8b5cf6;display:inline-block"></i>Principal <b data-principal-share></b></span>
+      <span><i style="width:8px;height:8px;border-radius:2px;background:#22d3ee;display:inline-block"></i>Interest <b data-interest-share></b></span>
+    </div>
+    <div class="formula" data-formula></div>
+  </div>
+</div>

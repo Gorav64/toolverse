@@ -1,0 +1,53 @@
+<div class="workspace-body">
+  <div class="field-row">
+    <div class="field">
+      <label for="b64-mode">Direction</label>
+      <select class="select" id="b64-mode" data-mode>
+        <option value="encode" selected>Encode to Base64</option>
+        <option value="decode">Decode from Base64</option>
+      </select>
+    </div>
+    <div class="field">
+      <span class="field-label">Options</span>
+      <div class="field-row" style="gap:8px">
+        <label class="check"><input type="checkbox" data-urlsafe><span>URL-safe alphabet</span></label>
+        <label class="check"><input type="checkbox" data-wrap><span>Wrap at 76 characters</span></label>
+      </div>
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="b64-file">Encode a file instead (optional)</label>
+    <input class="input" type="file" id="b64-file" data-file>
+    <p class="hint" data-file-note>Small assets only — the whole file is read into memory. Nothing is uploaded.</p>
+  </div>
+
+  <div class="field">
+    <label for="b64-input">Input</label>
+    <textarea class="textarea" id="b64-input" data-input rows="8" placeholder="Paste text to encode, or Base64 to decode…" spellcheck="false"></textarea>
+  </div>
+
+  <div class="field">
+    <label for="b64-output">Output</label>
+    <textarea class="textarea" id="b64-output" data-output rows="8" readonly spellcheck="false" placeholder="Result appears here…"></textarea>
+  </div>
+
+  <div class="field" data-uri-field hidden>
+    <label for="b64-uri">Data URI (file mode)</label>
+    <textarea class="textarea" id="b64-uri" data-uri rows="3" readonly spellcheck="false"></textarea>
+    <p class="hint" style="margin:0" data-uri-note></p>
+  </div>
+
+  <div class="notice notice-error" data-error hidden>
+    <svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>
+    <span data-error-text></span>
+  </div>
+
+  <div class="result-actions">
+    <button type="button" class="btn btn-primary" data-run>Convert</button>
+    <button type="button" class="btn btn-secondary" data-copy><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>Copy output</button>
+    <button type="button" class="btn btn-ghost" data-download><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>Download .txt</button>
+    <button type="button" class="btn btn-ghost" data-clear>Clear</button>
+  </div>
+  <p class="hint" style="margin:0">Base64 is an encoding, not encryption — anyone can decode the output. Use it for compatibility, never for secrets.</p>
+</div>

@@ -1,0 +1,44 @@
+<div class="workspace-body">
+  <div class="field">
+    <label for="slug-input">Title or text</label>
+    <textarea class="textarea" id="slug-input" data-input rows="3" placeholder="e.g. 10 Best Ways to Improve Your Website Speed" spellcheck="false"></textarea>
+    <p class="hint">Accents are converted to plain letters, punctuation becomes a separator, and the result is trimmed.</p>
+  </div>
+
+  <div class="field-row field-row-3">
+    <div class="field">
+      <span class="field-label">Separator</span>
+      <div class="segmented" data-sep-group role="group" aria-label="Separator">
+        <button type="button" data-sep="-" class="is-active" aria-pressed="true">Hyphen (-)</button>
+        <button type="button" data-sep="_" aria-pressed="false">Underscore (_)</button>
+      </div>
+    </div>
+    <div class="field">
+      <span class="field-label">Options</span>
+      <label class="check" for="slug-stop">
+        <input type="checkbox" id="slug-stop" data-stop checked>
+        <span>Remove common stop words</span>
+      </label>
+      <label class="check" for="slug-amp">
+        <input type="checkbox" id="slug-amp" data-amp checked>
+        <span>Turn “&amp;” into “and”</span>
+      </label>
+    </div>
+    <div class="field">
+      <span class="field-label">Max length</span>
+      <input class="input" type="number" inputmode="numeric" min="0" max="160" step="1" value="0" data-max>
+      <p class="hint">0 means no limit. Length is counted in characters.</p>
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="slug-output">Generated slug</label>
+    <div class="output-box"><span data-output style="word-break:break-all">your-slug-appears-here</span></div>
+  </div>
+
+  <div class="result-actions">
+    <button type="button" class="btn btn-secondary" data-copy><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>Copy slug</button>
+    <button type="button" class="btn btn-ghost" data-clear>Clear</button>
+  </div>
+  <p class="hint" style="margin:0">Slugs are lowercase by default — that keeps URLs consistent and avoids duplicate paths on case-sensitive servers.</p>
+</div>

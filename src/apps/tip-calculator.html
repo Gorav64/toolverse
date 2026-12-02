@@ -1,0 +1,50 @@
+<div class="workspace-body">
+  <div class="field-row field-row-3">
+    <div class="field">
+      <label for="tip-bill">Bill amount</label>
+      <input class="input" id="tip-bill" data-bill type="number" min="0" step="0.01" value="100" inputmode="decimal">
+    </div>
+    <div class="field">
+      <label for="tip-people">People</label>
+      <input class="input" id="tip-people" data-people type="number" min="1" step="1" value="2" inputmode="numeric">
+    </div>
+    <div class="field">
+      <label for="tip-currency">Currency symbol</label>
+      <select class="select" id="tip-currency" data-currency>
+        <option value="₹" selected>₹ (INR)</option>
+        <option value="$">$ (USD)</option>
+        <option value="€">€ (EUR)</option>
+        <option value="£">£ (GBP)</option>
+        <option value="A$">A$ (AUD)</option>
+        <option value="¥">¥ (JPY)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="tip-percent">Tip percentage</label>
+    <div class="field-row" style="gap:8px">
+      <button type="button" class="btn btn-secondary" data-preset="10">10%</button>
+      <button type="button" class="btn btn-secondary" data-preset="12">12%</button>
+      <button type="button" class="btn btn-secondary" data-preset="15">15%</button>
+      <button type="button" class="btn btn-secondary" data-preset="18">18%</button>
+      <button type="button" class="btn btn-secondary" data-preset="20">20%</button>
+    </div>
+    <div class="field-row" style="margin-top:10px">
+      <div class="range-row">
+        <input type="range" id="tip-percent" data-range min="0" max="40" step="1" value="15">
+        <output data-range-value for="tip-percent">15%</output>
+      </div>
+      <input class="input" type="number" data-percent min="0" step="0.5" value="15" aria-label="Custom tip percentage" style="max-width:120px">
+    </div>
+  </div>
+
+  <div class="result-grid">
+    <div class="stat"><span class="stat-label">Tip</span><span class="stat-value" data-tip style="font-size:22px">—</span></div>
+    <div class="stat stat--accent"><span class="stat-label">Total</span><span class="stat-value" data-total style="font-size:22px">—</span></div>
+    <div class="stat"><span class="stat-label">Per person</span><span class="stat-value" data-per-person style="font-size:22px">—</span></div>
+  </div>
+
+  <label class="check"><input type="checkbox" data-round><span>Round the per-person amount to the nearest whole unit</span></label>
+  <p class="hint" style="margin:0" data-formula>Tip = bill × percentage ÷ 100.</p>
+</div>

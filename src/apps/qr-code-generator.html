@@ -1,0 +1,59 @@
+<div class="workspace-body">
+  <div class="field">
+    <label for="qr-content">Content to encode</label>
+    <textarea class="textarea" id="qr-content" data-content rows="3" placeholder="https://example.com or any short text" spellcheck="false"></textarea>
+    <p class="hint" data-count>0 characters — shorter content scans more reliably.</p>
+  </div>
+
+  <div class="field-row field-row-3">
+    <div class="field">
+      <label for="qr-size">PNG size</label>
+      <select class="select" id="qr-size" data-size>
+        <option value="256">256 px</option>
+        <option value="512" selected>512 px</option>
+        <option value="1024">1024 px</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="qr-ec">Error correction</label>
+      <select class="select" id="qr-ec" data-ec>
+        <option value="L">Low (7%)</option>
+        <option value="M" selected>Medium (15%)</option>
+        <option value="Q">Quartile (25%)</option>
+        <option value="H">High (30%)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="qr-margin">Quiet zone</label>
+      <select class="select" id="qr-margin" data-margin>
+        <option value="4" selected>4 modules</option>
+        <option value="2">2 modules</option>
+        <option value="0">None</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="field-row">
+    <div class="field">
+      <label for="qr-dark">Dark colour</label>
+      <input class="input" type="color" id="qr-dark" data-dark value="#0f172a" style="height:44px;padding:4px">
+    </div>
+    <div class="field">
+      <label for="qr-light">Light colour</label>
+      <input class="input" type="color" id="qr-light" data-light value="#ffffff" style="height:44px;padding:4px">
+    </div>
+  </div>
+
+  <div class="field" style="align-items:center;text-align:center">
+    <div style="display:inline-flex;flex-direction:column;align-items:center;gap:10px;padding:16px;border:1px solid var(--line);border-radius:16px;background:#fff">
+      <canvas data-canvas width="256" height="256" style="width:220px;height:220px;display:block;image-rendering:pixelated" aria-label="QR code preview"></canvas>
+    </div>
+    <p class="hint" data-status style="margin:10px 0 0">Enter content above to generate a code.</p>
+  </div>
+
+  <div class="result-actions">
+    <button type="button" class="btn btn-primary" data-download-png><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>Download PNG</button>
+    <button type="button" class="btn btn-secondary" data-download-svg><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>Download SVG</button>
+  </div>
+  <p class="hint" style="margin:0">Codes are static: the text is encoded directly, so there is no expiry or redirect. Test with your phone before printing, and keep dark modules on a light background.</p>
+</div>

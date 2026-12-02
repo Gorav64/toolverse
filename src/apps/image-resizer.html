@@ -1,0 +1,65 @@
+<div class="workspace-body">
+  <div class="dropzone" role="button" tabindex="0" data-dropzone>
+    <span class="dropzone-icon"><svg class="icon" aria-hidden="true"><use href="#i-image-resize"></use></svg></span>
+    <span class="dropzone-title">Drop an image here</span>
+    <span class="dropzone-sub">or <strong>choose an image</strong> from your device</span>
+    <span class="dropzone-hint">JPG, PNG, WebP, GIF or BMP · resized locally in your browser</span>
+    <input type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp,.jpg,.jpeg,.png,.webp,.gif,.bmp" data-file-input aria-label="Choose an image to resize">
+  </div>
+
+  <div class="file-list" data-file-list aria-live="polite"></div>
+
+  <div class="notice notice-error" data-error hidden>
+    <svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>
+    <span data-error-text></span>
+  </div>
+
+  <div class="panel" data-controls hidden>
+    <div class="field-row field-row-3">
+      <div class="field">
+        <label for="resize-width">Width (px)</label>
+        <input class="input" id="resize-width" type="number" inputmode="numeric" min="1" max="12000" step="1" data-width>
+      </div>
+      <div class="field">
+        <label for="resize-height">Height (px)</label>
+        <input class="input" id="resize-height" type="number" inputmode="numeric" min="1" max="12000" step="1" data-height>
+      </div>
+      <div class="field">
+        <span class="field-label">Output format</span>
+        <select class="select" data-format aria-label="Output format">
+          <option value="keep" selected>Same as original</option>
+          <option value="image/jpeg">JPG</option>
+          <option value="image/webp">WebP</option>
+          <option value="image/png">PNG</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label class="check" for="resize-lock">
+          <input type="checkbox" id="resize-lock" data-lock checked>
+          <span>Keep aspect ratio</span>
+        </label>
+        <p class="hint" data-original-size></p>
+      </div>
+      <div class="field">
+        <label for="resize-quality">Quality (JPG/WebP)</label>
+        <div class="range-row">
+          <input type="range" id="resize-quality" data-quality min="40" max="100" step="5" value="90">
+          <output data-quality-value for="resize-quality">90%</output>
+        </div>
+      </div>
+    </div>
+
+    <div class="result-actions" style="margin-top:4px">
+      <button type="button" class="btn btn-primary" data-resize>Resize image</button>
+      <button type="button" class="btn btn-ghost" data-reset>Use original size</button>
+      <button type="button" class="btn btn-ghost" data-remove>Remove image</button>
+    </div>
+    <p class="hint" data-status aria-live="polite" style="margin-top:10px"></p>
+  </div>
+
+  <div data-stage hidden></div>
+  <div data-result hidden></div>
+</div>

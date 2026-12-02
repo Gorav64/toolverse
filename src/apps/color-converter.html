@@ -1,0 +1,68 @@
+<div class="workspace-body">
+  <div class="field-row field-row-3">
+    <div class="field">
+      <label for="color-picker">Pick a colour</label>
+      <input class="input" type="color" id="color-picker" data-picker value="#4f7cff" style="height:52px;padding:4px">
+    </div>
+    <div class="field">
+      <label for="color-hex">HEX</label>
+      <input class="input" id="color-hex" data-hex type="text" value="#4f7cff" spellcheck="false" style="font-family:var(--mono)">
+    </div>
+    <div class="field">
+      <span class="field-label">Preview</span>
+      <div data-swatch style="height:52px;border-radius:10px;border:1px solid var(--line);background:#4f7cff"></div>
+    </div>
+  </div>
+
+  <div class="field-row">
+    <div class="field">
+      <span class="field-label">RGB</span>
+      <div class="field-row" style="gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))">
+        <input class="input" type="number" data-rgb="r" min="0" max="255" value="79" aria-label="Red">
+        <input class="input" type="number" data-rgb="g" min="0" max="255" value="124" aria-label="Green">
+        <input class="input" type="number" data-rgb="b" min="0" max="255" value="255" aria-label="Blue">
+      </div>
+    </div>
+    <div class="field">
+      <span class="field-label">HSL</span>
+      <div class="field-row" style="gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))">
+        <input class="input" type="number" data-hsl="h" min="0" max="360" value="225" aria-label="Hue">
+        <input class="input" type="number" data-hsl="s" min="0" max="100" value="100" aria-label="Saturation">
+        <input class="input" type="number" data-hsl="l" min="0" max="100" value="65" aria-label="Lightness">
+      </div>
+    </div>
+  </div>
+
+  <div class="field">
+    <span class="field-label">Formats</span>
+    <div style="display:grid;gap:8px">
+      <div style="display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px">
+        <span class="hint" style="min-width:60px;margin:0;font-weight:600">HEX</span>
+        <code data-format="hex" style="flex:1;font-size:14px;color:var(--text)">#4f7cff</code>
+        <button type="button" class="btn btn-ghost" data-copy-format="hex">Copy</button>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px">
+        <span class="hint" style="min-width:60px;margin:0;font-weight:600">RGB</span>
+        <code data-format="rgb" style="flex:1;font-size:14px;color:var(--text)">rgb(79, 124, 255)</code>
+        <button type="button" class="btn btn-ghost" data-copy-format="rgb">Copy</button>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px">
+        <span class="hint" style="min-width:60px;margin:0;font-weight:600">HSL</span>
+        <code data-format="hsl" style="flex:1;font-size:14px;color:var(--text)">hsl(225, 100%, 65%)</code>
+        <button type="button" class="btn btn-ghost" data-copy-format="hsl">Copy</button>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px">
+        <span class="hint" style="min-width:60px;margin:0;font-weight:600">CMYK</span>
+        <code data-format="cmyk" style="flex:1;font-size:14px;color:var(--text)">cmyk(69, 51, 0, 0)</code>
+        <button type="button" class="btn btn-ghost" data-copy-format="cmyk">Copy</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="result-grid">
+    <div class="stat"><span class="stat-label">Contrast with white</span><span class="stat-value" data-contrast-white style="font-size:18px">—</span></div>
+    <div class="stat"><span class="stat-label">Contrast with black</span><span class="stat-value" data-contrast-black style="font-size:18px">—</span></div>
+    <div class="stat stat--accent"><span class="stat-label">Best text colour</span><span class="stat-value" data-best style="font-size:18px">—</span></div>
+  </div>
+  <p class="hint" style="margin:0">WCAG AA needs 4.5:1 for normal text and 3:1 for large text. CMYK is an approximate conversion, not a print profile.</p>
+</div>

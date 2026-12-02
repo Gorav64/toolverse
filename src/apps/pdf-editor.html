@@ -1,0 +1,93 @@
+<div class="workspace-body">
+  <div class="dropzone" role="button" tabindex="0" data-dropzone>
+    <span class="dropzone-icon"><svg class="icon" aria-hidden="true"><use href="#i-pdf-edit"></use></svg></span>
+    <span class="dropzone-title">Drop a PDF here</span>
+    <span class="dropzone-sub">or <strong>choose a file</strong> from your device</span>
+    <span class="dropzone-hint">PDF only · one file at a time · edited in your browser</span>
+    <input type="file" accept="application/pdf,.pdf" data-file-input aria-label="Choose a PDF file to edit">
+  </div>
+
+  <p class="hint" data-loading hidden aria-live="polite">Rendering pages…</p>
+
+  <div class="notice notice-error" data-error hidden>
+    <svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>
+    <span data-error-text></span>
+  </div>
+
+  <div data-editor hidden>
+    <div class="panel editor-toolbar">
+      <div class="editor-add">
+        <button type="button" class="btn btn-secondary btn-sm" data-add-text>
+          <svg class="icon" aria-hidden="true"><use href="#i-type"></use></svg> Add text
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm" data-add-image>
+          <svg class="icon" aria-hidden="true"><use href="#i-image"></use></svg> Add image
+        </button>
+        <input type="file" accept="image/png,image/jpeg" hidden data-image-input aria-label="Choose an image to place">
+        <button type="button" class="btn btn-secondary btn-sm" data-add-box>
+          <svg class="icon" aria-hidden="true"><use href="#i-shape-square"></use></svg> White box
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm" data-text-mode aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="#i-type"></use></svg> Edit text
+        </button>
+      </div>
+      <div class="editor-file">
+        <span class="editor-file-name" data-file-label></span>
+        <span class="editor-file-meta" data-file-meta></span>
+        <button type="button" class="icon-btn" data-remove-file aria-label="Remove file">
+          <svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="panel editor-inspector" data-inspector hidden>
+      <div class="editor-inspector-row" data-inspector-text hidden>
+        <label class="field editor-text-field">
+          <span class="field-label">Text</span>
+          <textarea class="textarea" rows="2" maxlength="300" data-text-input placeholder="Type the text to place on the page"></textarea>
+        </label>
+        <div class="editor-inspector-controls">
+          <label class="field-inline">
+            <span>Size</span>
+            <input type="range" min="8" max="72" step="1" value="18" data-text-size>
+            <span class="field-inline-value" data-text-size-value>18</span>
+          </label>
+          <div class="editor-swatches" data-color-group role="group" aria-label="Text colour"></div>
+        </div>
+      </div>
+      <div class="editor-inspector-row" data-inspector-size hidden>
+        <label class="field-inline">
+          <span data-width-label>Width</span>
+          <input type="range" min="5" max="100" step="1" value="35" data-item-width>
+          <span class="field-inline-value" data-item-width-value>35%</span>
+        </label>
+        <label class="field-inline" data-height-field hidden>
+          <span>Height</span>
+          <input type="range" min="1" max="60" step="1" value="6" data-item-height>
+          <span class="field-inline-value" data-item-height-value>6%</span>
+        </label>
+        <button type="button" class="btn btn-ghost btn-sm" data-delete-item>
+          <svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg> Delete item
+        </button>
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm" data-delete-text hidden>
+        <svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg> Delete text
+      </button>
+    </div>
+
+    <p class="hint editor-hint" data-editor-hint>
+      Drag an item to move it · click an item to style it · select and press Delete to remove it.
+    </p>
+
+    <div class="editor-pages" data-pages></div>
+
+    <div class="result-actions">
+      <button type="button" class="btn btn-primary" data-export>
+        <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg> Export edited PDF
+      </button>
+      <button type="button" class="btn btn-ghost" data-reset>Start over</button>
+    </div>
+    <p class="hint" data-status aria-live="polite"></p>
+    <div data-result hidden></div>
+  </div>
+</div>

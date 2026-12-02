@@ -1,0 +1,41 @@
+<div class="calc-grid">
+  <div class="calc-panel">
+    <div class="field">
+      <span class="field-label">What are you converting?</span>
+      <div class="segmented" data-cat-group role="group" aria-label="Conversion category">
+        <button type="button" data-cat="length" class="is-active" aria-pressed="true">Length</button>
+        <button type="button" data-cat="weight" aria-pressed="false">Weight</button>
+        <button type="button" data-cat="temperature" aria-pressed="false">Temperature</button>
+        <button type="button" data-cat="area" aria-pressed="false">Area</button>
+        <button type="button" data-cat="volume" aria-pressed="false">Volume</button>
+        <button type="button" data-cat="speed" aria-pressed="false">Speed</button>
+      </div>
+    </div>
+    <div class="field-row field-row-3">
+      <div class="field">
+        <label for="uc-value">Value</label>
+        <input class="input" id="uc-value" type="number" inputmode="decimal" step="any" value="1" data-value>
+      </div>
+      <div class="field">
+        <label for="uc-from">From</label>
+        <select class="select" id="uc-from" data-from></select>
+      </div>
+      <div class="field">
+        <label for="uc-to">To</label>
+        <select class="select" id="uc-to" data-to></select>
+      </div>
+    </div>
+    <div class="result-actions" style="margin-top:14px">
+      <button type="button" class="btn btn-secondary" data-swap><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>Swap units</button>
+      <button type="button" class="btn btn-ghost" data-reset>Reset</button>
+    </div>
+  </div>
+
+  <div class="calc-result">
+    <span class="stat-label">Result</span>
+    <div class="calc-result-value" data-result>—</div>
+    <p class="calc-result-caption" data-caption>Enter a value to convert.</p>
+    <div class="formula" data-formula></div>
+  </div>
+</div>
+<p class="hint" style="margin:16px 0 0">Length, weight, area, volume and speed use fixed conversion factors. Temperature uses the standard offset formulas, which is why 0 °C equals 32 °F and not 0. Results are rounded for display only.</p>

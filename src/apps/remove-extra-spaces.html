@@ -1,0 +1,45 @@
+<div class="workspace-body">
+  <div class="field-row">
+    <div class="field">
+      <label for="spaces-input">Original text</label>
+      <textarea class="textarea" id="spaces-input" data-input rows="10" placeholder="Paste text with double spaces, tabs or stray blank lines…" spellcheck="false"></textarea>
+    </div>
+    <div class="field">
+      <label for="spaces-output">Cleaned text</label>
+      <textarea class="textarea" id="spaces-output" data-output rows="10" placeholder="The cleaned version appears here…" readonly></textarea>
+    </div>
+  </div>
+
+  <div class="field">
+    <span class="field-label">Clean-up options</span>
+    <div class="field-row" style="gap:8px">
+      <label class="check" for="opt-spaces">
+        <input type="checkbox" id="opt-spaces" data-opt="spaces" checked>
+        <span>Collapse repeated spaces</span>
+      </label>
+      <label class="check" for="opt-lines">
+        <input type="checkbox" id="opt-lines" data-opt="lines" checked>
+        <span>Trim spaces at line start and end</span>
+      </label>
+      <label class="check" for="opt-blank">
+        <input type="checkbox" id="opt-blank" data-opt="blank" checked>
+        <span>Reduce extra blank lines</span>
+      </label>
+      <label class="check" for="opt-breaks">
+        <input type="checkbox" id="opt-breaks" data-opt="breaks">
+        <span>Remove line breaks entirely</span>
+      </label>
+      <label class="check" for="opt-tabs">
+        <input type="checkbox" id="opt-tabs" data-opt="tabs" checked>
+        <span>Convert tabs to spaces</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="result-actions" style="margin-top:0">
+    <button type="button" class="btn btn-secondary" data-copy><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>Copy cleaned text</button>
+    <button type="button" class="btn btn-ghost" data-download><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>Download .txt</button>
+    <button type="button" class="btn btn-ghost" data-clear>Clear</button>
+  </div>
+  <p class="hint" style="margin:0" data-stats>Cleaning runs as you type. Characters saved will appear here.</p>
+</div>

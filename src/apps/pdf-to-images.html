@@ -1,0 +1,63 @@
+<div class="workspace-body">
+  <div class="dropzone" role="button" tabindex="0" data-dropzone>
+    <span class="dropzone-icon"><svg class="icon" aria-hidden="true"><use href="#i-pdf-to-image"></use></svg></span>
+    <span class="dropzone-title">Drop a PDF here</span>
+    <span class="dropzone-sub">or <strong>choose a file</strong> from your device</span>
+    <span class="dropzone-hint">Every page becomes a PNG or JPG · good for slides, scans and previews</span>
+    <input type="file" accept="application/pdf,.pdf" data-file-input aria-label="Choose a PDF file to convert to images">
+  </div>
+
+  <div class="file-list" data-file-list aria-live="polite"></div>
+
+  <div class="notice notice-error" data-error hidden>
+    <svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>
+    <span data-error-text></span>
+  </div>
+
+  <div class="panel" data-controls hidden>
+    <div class="field-row">
+      <div class="field">
+        <span class="field-label">Image format</span>
+        <div class="segmented" data-format-group role="group" aria-label="Image format">
+          <button type="button" data-format="png" class="is-active" aria-pressed="true">PNG</button>
+          <button type="button" data-format="jpeg" aria-pressed="false">JPG</button>
+        </div>
+        <p class="hint">PNG keeps sharp text edges. JPG gives smaller files for photos and scans.</p>
+      </div>
+      <div class="field">
+        <span class="field-label">Resolution</span>
+        <div class="segmented" data-dpi-group role="group" aria-label="Resolution">
+          <button type="button" data-dpi="96">Screen · 96 DPI</button>
+          <button type="button" data-dpi="150" class="is-active" aria-pressed="true">Print · 150 DPI</button>
+          <button type="button" data-dpi="300">High · 300 DPI</button>
+        </div>
+        <p class="hint">Higher resolution means sharper images and larger files.</p>
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="pages-range">Pages</label>
+        <input class="input" id="pages-range" data-pages placeholder="e.g. 1-3, 5 (empty = all)" autocomplete="off">
+        <p class="hint" data-pages-hint></p>
+      </div>
+      <div class="field">
+        <label for="jpg-quality">JPG quality</label>
+        <div class="range-row">
+          <input type="range" id="jpg-quality" data-quality min="50" max="95" step="5" value="85">
+          <output data-quality-value for="jpg-quality">85%</output>
+        </div>
+        <p class="hint">Only used for JPG output.</p>
+      </div>
+    </div>
+
+    <div class="result-actions" style="margin-top:4px">
+      <button type="button" class="btn btn-primary" data-convert>Convert to images</button>
+      <button type="button" class="btn btn-ghost" data-remove>Remove file</button>
+    </div>
+    <div class="progress" style="margin-top:12px" data-progress hidden><div class="progress-bar" data-progress-bar></div></div>
+    <p class="hint" data-status aria-live="polite" style="margin-top:10px"></p>
+  </div>
+
+  <div data-result hidden></div>
+</div>

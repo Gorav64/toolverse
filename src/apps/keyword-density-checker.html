@@ -1,0 +1,42 @@
+<div class="workspace-body">
+  <div class="field">
+    <label for="kd-text">Text to analyse</label>
+    <textarea class="textarea" id="kd-text" data-text rows="10" placeholder="Paste an article, product description or draft…"></textarea>
+  </div>
+
+  <div class="field-row field-row-3">
+    <div class="field">
+      <label for="kd-phrase">Phrase length</label>
+      <select class="select" id="kd-phrase" data-phrase>
+        <option value="1" selected>Single words</option>
+        <option value="2">Two-word phrases</option>
+        <option value="3">Three-word phrases</option>
+      </select>
+    </div>
+    <div class="field">
+      <span class="field-label">Options</span>
+      <label class="check"><input type="checkbox" data-stopwords checked><span>Ignore common stop words</span></label>
+    </div>
+    <div class="field">
+      <span class="field-label">Result</span>
+      <p class="hint" data-status style="margin:0">Paste text to begin.</p>
+    </div>
+  </div>
+
+  <div class="result-grid">
+    <div class="stat"><span class="stat-label">Words</span><span class="stat-value" data-total style="font-size:20px">0</span></div>
+    <div class="stat"><span class="stat-label">Unique</span><span class="stat-value" data-unique style="font-size:20px">0</span></div>
+    <div class="stat stat--accent"><span class="stat-label">Top phrase share</span><span class="stat-value" data-top style="font-size:20px">—</span></div>
+  </div>
+
+  <div class="field">
+    <span class="field-label">Top phrases</span>
+    <div data-list style="display:grid;gap:6px"></div>
+  </div>
+
+  <div class="result-actions">
+    <button type="button" class="btn btn-secondary" data-copy><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>Copy report</button>
+    <button type="button" class="btn btn-ghost" data-clear>Clear</button>
+  </div>
+  <p class="hint" style="margin:0">Density is a writing diagnostic, not a ranking target. There is no ideal percentage — edit for natural reading and use the numbers to catch repetition.</p>
+</div>

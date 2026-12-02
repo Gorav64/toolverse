@@ -1,0 +1,41 @@
+<div class="workspace-body">
+  <div class="dropzone" role="button" tabindex="0" data-dropzone>
+    <span class="dropzone-icon"><svg class="icon" aria-hidden="true"><use href="#i-image-compress"></use></svg></span>
+    <span class="dropzone-title">Drop JPG photos here</span>
+    <span class="dropzone-sub">or <strong>choose images</strong> from your device</span>
+    <span class="dropzone-hint">JPG and JPEG only · WebP output · processed in your browser</span>
+    <input type="file" accept="image/jpeg,.jpg,.jpeg" multiple data-file-input aria-label="Choose JPG images to convert to WebP">
+  </div>
+
+  <div class="file-list-head" data-list-head hidden>
+    <span data-count>0 images</span>
+    <button type="button" class="btn btn-ghost btn-sm" data-clear>Clear all</button>
+  </div>
+  <div class="file-list" data-file-list aria-live="polite"></div>
+
+  <div class="notice notice-error" data-error hidden>
+    <svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>
+    <span data-error-text></span>
+  </div>
+
+  <div class="panel" data-controls hidden>
+    <div class="field-row">
+      <div class="field">
+        <label for="webp-quality">WebP quality</label>
+        <div class="range-row">
+          <input type="range" id="webp-quality" data-quality min="50" max="100" step="5" value="80">
+          <output data-quality-value for="webp-quality">80%</output>
+        </div>
+        <p class="hint">80% usually gives a strong size saving. Raise it for fine detail; lower it for thumbnails.</p>
+      </div>
+      <div class="field">
+        <span class="field-label">Ready when you are</span>
+        <button type="button" class="btn btn-primary btn-lg" data-convert>Convert to WebP</button>
+      </div>
+    </div>
+    <div class="progress" style="margin-top:12px" data-progress hidden><div class="progress-bar" data-progress-bar></div></div>
+    <p class="hint" data-status aria-live="polite" style="margin-top:10px"></p>
+  </div>
+
+  <div data-result hidden></div>
+</div>
