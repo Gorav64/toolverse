@@ -27,11 +27,18 @@ jobs:
       - name: Build static site
         run: node scripts/build.mjs
 
+      - name: Check Cloudflare token
+        continue-on-error: true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: node scripts/cf-token-check.mjs
+
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: b7f602b13674223d01d3c57a215fbf38
+          wranglerVersion: '4.170.0'
           command: pages deploy dist --project-name toolverse --branch main
 
       - name: Submit sitemap to IndexNow
